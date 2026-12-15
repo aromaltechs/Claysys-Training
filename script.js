@@ -2,10 +2,13 @@
 
 const titleInput = document.getElementById("requestTitle");
 const descriptionInput = document.getElementById("description");
+const descriptionCount = document.getElementById("descriptionCount");
 const categoryInput = document.getElementById("category");
 const assetInput = document.getElementById("assetTag");
 const targetDateInput = document.getElementById("targetDate");
 const priorityInput = document.getElementById("priorityInput");
+
+const form = document.querySelector(".form-layout form");
 
 
 // LIVE PREVIEW ELEMENTS
@@ -43,6 +46,8 @@ function updatePreview() {
     previewDescription.textContent =
         descriptionInput.value.trim() || "The description will appear here as safe text.";
 
+    // DESCRIPTION CHARACTER COUNT    
+    descriptionCount.textContent = descriptionInput.value.length;
 }
 
 
@@ -100,47 +105,7 @@ function calculateTargetDate(priority) {
 }
 
 
-// UPDATE PRIORITY AND TARGET DATE
-
-function updatePriorityAndDate() {
-
-    const impact = document.querySelector(
-        'input[name="impact"]:checked'
-    );
-
-    const urgency = document.querySelector(
-        'input[name="urgency"]:checked'
-    );
-
-
-    // Check whether both options are selected
-
-    if (!impact || !urgency) {
-
-        previewPriority.textContent = "Not calculated";
-        priorityInput.textContent = "LOW";
-
-        previewDate.textContent = "Not calculated";
-        targetDateInput.value = "";
-
-        return;
-
-    }
-
-
-    // Calculate priority
-
-    const priority = calculatePriority(
-        impact.value,
-        urgency.value
-    );
-
-    previewPriority.textContent = priority;
-    priorityInput.textContent = priority;
-    updatePriorityColour(priority);
-
-
-    // APPLY PRIORITY COLOURS
+// APPLY PRIORITY COLOURS
 
 function updatePriorityColour(priority) {
 
@@ -170,6 +135,50 @@ function updatePriorityColour(priority) {
     });
 
 }
+
+
+
+// UPDATE PRIORITY AND TARGET DATE
+
+function updatePriorityAndDate() {
+
+    const impact = document.querySelector(
+        'input[name="impact"]:checked'
+    );
+
+    const urgency = document.querySelector(
+        'input[name="urgency"]:checked'
+    );
+
+
+    // Check whether both options are selected
+
+    if (!impact || !urgency) {
+
+        previewPriority.textContent = "Not calculated";
+        priorityInput.textContent = "LOW";
+
+        previewDate.textContent = "Not calculated";
+        targetDateInput.value = "";
+
+        updatePriorityColour(null);
+
+        return;
+
+    }
+
+
+    // Calculate priority
+
+    const priority = calculatePriority(
+        impact.value,
+        urgency.value
+    );
+
+    previewPriority.textContent = priority;
+    priorityInput.textContent = priority;
+    updatePriorityColour(priority);
+
 
 
     // Calculate target date
@@ -202,6 +211,10 @@ function updatePriorityColour(priority) {
 }
 
 
+function updateAssetRequirement() {
+    assetInput.required = categoryInput.value === "3";
+}
+
 
 // LISTEN FOR FORM CHANGES
 
@@ -209,7 +222,10 @@ titleInput.addEventListener("input", updatePreview);
 
 descriptionInput.addEventListener("input", updatePreview);
 
-categoryInput.addEventListener("change", updatePreview);
+categoryInput.addEventListener("change", function() {
+    updatePreview();
+    updateAssetRequirement();
+});
 
 assetInput.addEventListener("input", updatePreview);
 
@@ -240,6 +256,19 @@ document.querySelectorAll(
 });
 
 
+// LISTEN FOR FORM RESET
+form.addEventListener("reset", function() {
+
+    setTimeout(function() {
+        updatePreview();
+        updateAssetRequirement();
+        updatePriorityAndDate();
+    }, 0);
+
+});
+
+
 // INITIAL PREVIEW
 
 updatePreview();
+updateAssetRequirement();
