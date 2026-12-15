@@ -71,7 +71,6 @@
     <p class="hint">Describe the issue. The form calculates a suggested priority and target date before submission.</p>
   </div>
 
-  <span class="training-badge">TRAINING MOCKUP</span>
 </div>
 
 
@@ -110,7 +109,9 @@
        <!-- Request title -->
       <div class="field">
 
-        <label for="requestTitle"><b>Request title</b></label>
+        <label for="requestTitle">
+            <b>Request title<span class="required"> *</span></b>
+        </label>
         <input type="text" 
          id="requestTitle" 
          name="requestTitle" 
@@ -126,7 +127,9 @@
        <!-- Description -->
       <div class="field">
 
-        <label for="description"><b>Description</b></label>
+        <label for="description">
+            <b>Description<span class="required"> *</span></b>
+        </label>
         <textarea
             id="description"
             name="description"
@@ -146,7 +149,9 @@
 
       <div class="field">
 
-        <label for="category"><b>Category</b></label>
+        <label for="category">
+            <b>Category<span class="required"> *</span></b>
+        </label>
         <select id="category" name="category" required>
             <option value="">Select a category</option>
             <option value="1">Access and permissions</option>
@@ -182,9 +187,9 @@
 
         <div class="option-container">
         <div class="options">
-           <label><input type="radio" name="impact"> Individual affected</label>
-           <label><input type="radio" name="impact"> Team affected</label>
-           <label><input type="radio" name="impact"> Work stopped</label>
+           <label><input type="radio" name="impact" value="individual"> Individual affected</label>
+           <label><input type="radio" name="impact" value="team"> Team affected</label>
+           <label><input type="radio" name="impact" value="work"> Work stopped</label>
         </div>
        </div>
       </div>
@@ -199,9 +204,9 @@
          <div class="option-container">
          <div class="options">
 
-            <label><input type="radio" name="urgency"> Routine</label>
-            <label><input type="radio" name="urgency"> Needed soon</label>
-            <label><input type="radio" name="urgency"> Immediate</label>
+            <label><input type="radio" name="urgency" value="routine"> Routine</label>
+            <label><input type="radio" name="urgency" value="soon"> Needed soon</label>
+            <label><input type="radio" name="urgency" value="immediate"> Immediate</label>
          </div>
         </div>
        </div>
@@ -213,7 +218,7 @@
         <div class="field">
 
            <label><b>Suggested priority</b></label>
-           <p class="priority">LOW</p>
+           <p class="priority" id="priorityInput">LOW</p>
         </div>
 
        <div class="field">
@@ -224,10 +229,12 @@
        </div>
 
       <!-- Buttons -->
-      <div class="field">
+      <div class="field form-buttons">
 
+      <div class="left-buttons">
           <button type="button" class="btn secondary">Save draft</button>
           <button type="reset" class="btn tertiary">Reset</button>
+      </div>
           <button type="submit" class="btn primary">Submit request</button>
       </div>
 
@@ -238,7 +245,7 @@
 
 
 
-<!-- Summary card -->
+<!-- Live preview  -->
 
 <div class="summary-card">
 
@@ -249,38 +256,36 @@
             <h2>Request summary</h2>
         </div>
 
-        <span class="status-badge">DRAFT</span>
-
     </div>
 
     <div class="summary-item">
         <span>Title</span>
-        <strong>Untitled request</strong>
+        <strong id="previewTitle">Untitled request</strong>
     </div>
 
     <div class="summary-item">
         <span>Category</span>
-        <strong>Not selected</strong>
+        <strong id="previewCategory">Not selected</strong>
     </div>
 
     <div class="summary-item">
         <span>Asset</span>
-        <strong>Not provided</strong>
+        <strong id="previewAsset">Not provided</strong>
     </div>
 
     <div class="summary-item">
         <span>Priority</span>
-        <strong>LOW</strong>
+        <strong id="previewPriority">LOW</strong>
     </div>
 
     <div class="summary-item">
         <span>Target date</span>
-        <strong>19 Dec 2026</strong>
+        <strong id="previewDate">19 Dec 2026</strong>
     </div>
 
     <div class="description-preview">
         <strong>Description preview</strong>
-        <p>The description will appear here as safe text.</p>
+        <p  id="previewDescription">The description will appear here as safe text.</p>
     </div>
   </div>
 </div>
@@ -296,7 +301,7 @@
             <a href="allRequests.html">View all requests</a>
 
 
-        <div class="field">
+        <div class="field table-container">
 
           <table>
              <thead>
@@ -342,5 +347,6 @@
    </div>
  </main>
     
+<script src="script.js"></script>
 </body>
 </html>
