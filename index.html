@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Html Page</title>
+    <title>AppForms Page</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -26,15 +26,15 @@
     </ul>
 
     <div class="env-note">
-      <strong>Training environment</strong><br>
-      <small>Fictional data only</small>
+       <strong>Training environment</strong><br>
+       <small>Fictional data only</small>
     </div>
   </nav>
 
 
 
-
- <main class="content">
+<!-- MAIN CONTENT -->
+<main class="content">
 
 <!-- TOPBAR -->
 
@@ -43,8 +43,10 @@
     <small class="empServices">EMPLOYEE SERVICES</small>
     <h2>Service Request Portal</h2>
   </div>
+
   <div class="user">
     <span class="avatar">MR</span>
+
     <div>
       <strong>Aromal</strong><br>
       <small>Requester</small>
@@ -52,31 +54,78 @@
   </div>
 </header>
 
-<div class="page">
-  <h1>Create a service request</h1>
-  <p class="hint">Describe the issue. The form calculates a suggested priority and target date before submission.</p>
 
 
+  <!-- PAGE CONTENT -->
+  <div class="page">
+  
+  <!-- BREADCRUMB -->
+<div class="breadcrumb">
+    Home / Requests / New request
+</div>
+
+<!-- PAGE HEADING -->
+<div class="page-heading">
+  <div>
+    <h1>Create a service request</h1>
+    <p class="hint">Describe the issue. The form calculates a suggested priority and target date before submission.</p>
+  </div>
+
+  <span class="training-badge">TRAINING MOCKUP</span>
+</div>
 
 
+<!-- STEP INDICATOR -->
+  <div class="steps-container">
+
+    <div class="step active">
+        <span>1</span>
+        <strong>Request details</strong>
+    </div>
+
+    <div class="step">
+        <span>2</span>
+        <strong>Review</strong>
+    </div>
+
+    <div class="step">
+        <span>3</span>
+        <strong>Confirmation</strong>
+    </div>
+
+</div>
+
+
+<!-- FORM -->
+<div class="form-layout">
+
+  <!-- REQUEST FORM -->
    <form class="card">
-     
-        <h6 class="steps">STEP 1 OF 3</h6>
-        <h3>Request details</h3>
+
+      <h6 class="steps">STEP 1 OF 3</h6>
+      <h3>Request details</h3>
+
        <br>
+
+       <!-- Request title -->
       <div class="field">
+
         <label for="requestTitle"><b>Request title</b></label>
         <input type="text" 
          id="requestTitle" 
          name="requestTitle" 
          placeholder="Example: Damaged laptop screen" 
          required>
+
         <p class="hint">
             Use a short summary that another person can understand.
         </p>
       </div>
 
+
+       <!-- Description -->
       <div class="field">
+
         <label for="description"><b>Description</b></label>
         <textarea
             id="description"
@@ -86,83 +135,170 @@
             maxlength="2000"
             placeholder="Explain what happened, when it started, and how work is affected."
             required></textarea>
+
         <p class="hint">0 / 2000</p>
       </div>
 
+
+
+    <!-- Category -->
     <div class="row">
+
       <div class="field">
+
         <label for="category"><b>Category</b></label>
         <select id="category" name="category" required>
             <option value="">Select a category</option>
-            <option value="1">Category 1</option>
-            <option value="2">Category 2</option>
+            <option value="1">Access and permissions</option>
+            <option value="2">Software</option>
+            <option value="3">Hardware</option>
+            <option value="4">Workplace services</option>
         </select>
       </div>
       
       <div class="field">
+
         <label for="assetTag"><b>Asset tag</b></label>
         <input type="text" 
                id="assetTag" 
                name="assetTag" 
                placeholder="Example: LAP-1188">
+
         <p class="hint">
             Required when the category is Hardware.
         </p>
       </div>
+
     </div>
 
+
+     <!-- Business impact & Urgency -->
+     <div class="row">
+
+      <!-- BUSINESS IMPACT -->
       <div class="field">
-        <label><b>Business impact</b></label> 
+        
+        <label><b>Business impact</b></label>
+
+        <div class="option-container">
         <div class="options">
-           <input type="radio" id="individual" name="BusinessImpact" value="individual" required>
-           <label for="individual">Individual affected</label>
-
-           <input type="radio" id="team" name="BusinessImpact" value="team">
-           <label for="team">Team affected</label>
-
-           <input type="radio" id="work" name="BusinessImpact" value="work">
-           <label for="work">Work stopped</label>
+           <label><input type="radio" name="impact"> Individual affected</label>
+           <label><input type="radio" name="impact"> Team affected</label>
+           <label><input type="radio" name="impact"> Work stopped</label>
         </div>
+       </div>
       </div>
 
-      <div class="field">
+
+
+        <!-- Urgency -->
+        <div class="field">
+
          <label><b>Urgency</b></label>
+
+         <div class="option-container">
          <div class="options">
 
-           <input type="radio" id="routine" name="Urgency" value="routine" required>
-           <label for="routine">Routine</label>
-
-           <input type="radio" id="soon" name="Urgency" value="soon">
-           <label for="soon">Needed soon</label>
-
-           <input type="radio" id="immediate" name="Urgency" value="immediate">
-           <label for="immediate">Immediate</label>
+            <label><input type="radio" name="urgency"> Routine</label>
+            <label><input type="radio" name="urgency"> Needed soon</label>
+            <label><input type="radio" name="urgency"> Immediate</label>
          </div>
+        </div>
+       </div>
       </div>
 
-      <div class="field">
-          <label><b>Suggested priority</b></label>
-          <p class="priority">LOW</p>
-      </div>
+      <!-- SUGGESTED PRIORITY AND TARGET DATE -->
+       <div class="row">
 
-      <div class="field">
-          <label for="targetDate"><b>Target date</b></label>
-          <input type="date" id="targetDate" name="targetDate">
-      </div>  
+        <div class="field">
 
+           <label><b>Suggested priority</b></label>
+           <p class="priority">LOW</p>
+        </div>
+
+       <div class="field">
+
+           <label for="targetDate"><b>Target date</b></label>
+           <input type="date" id="targetDate" name="targetDate">
+       </div>  
+       </div>
+
+      <!-- Buttons -->
       <div class="field">
+
           <button type="button" class="btn secondary">Save draft</button>
           <button type="reset" class="btn tertiary">Reset</button>
           <button type="submit" class="btn primary">Submit request</button>
       </div>
 
+    </form>
+
+
+
+
+
+
+<!-- Summary card -->
+
+<div class="summary-card">
+
+    <div class="summary-header">
+
+        <div>
+            <h5>LIVE PREVIEW</h5>
+            <h2>Request summary</h2>
+        </div>
+
+        <span class="status-badge">DRAFT</span>
+
+    </div>
+
+    <div class="summary-item">
+        <span>Title</span>
+        <strong>Untitled request</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Category</span>
+        <strong>Not selected</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Asset</span>
+        <strong>Not provided</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Priority</span>
+        <strong>LOW</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Target date</span>
+        <strong>19 Dec 2026</strong>
+    </div>
+
+    <div class="description-preview">
+        <strong>Description preview</strong>
+        <p>The description will appear here as safe text.</p>
+    </div>
+  </div>
+</div>
+ 
+
+
+  <!-- Recent requests table -->
+    <section class="card recent-requests">
+
           <h6>TRAINING RECORDS</h6>
           <h3>Recent requests</h3> 
+
             <a href="allRequests.html">View all requests</a>
 
-        <div class="field">
-          <table border="1" cellpadding="15">
 
+        <div class="field">
+
+          <table>
              <thead>
               <tr>
                <th>REQUEST</th>
@@ -202,8 +338,7 @@
              </tbody>
           </table>
         </div>
-
-    </form>
+      </section>
    </div>
  </main>
     
