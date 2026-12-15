@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Html Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SIDE NAVBAR -->
+  <nav class="sidebar">
+    <div class="brand">
+      <span class="logo">AF</span>
+      <div>
+        <strong>AppForms</strong><br>
+        <small>Training Portal</small>
+      </div>
+    </div>
+
+    <ul>
+      <li><a href="#" class="active">+ New request</a></li>
+      <li><a href="#"># My requests</a></li>
+      <li><a href="#">✓ Approval queue</a></li>
+      <li><a href="#">-> Reports</a></li>
+    </ul>
+
+    <div class="env-note">
+      <strong>Training environment</strong><br>
+      <small>Fictional data only</small>
+    </div>
+  </nav>
+
+
+
+
+ <main class="content">
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+  <div>
+    <small class="empServices">EMPLOYEE SERVICES</small>
+    <h2>Service Request Portal</h2>
+  </div>
+  <div class="user">
+    <span class="avatar">MR</span>
+    <div>
+      <strong>Aromal</strong><br>
+      <small>Requester</small>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <h1>Create a service request</h1>
+  <p class="hint">Describe the issue. The form calculates a suggested priority and target date before submission.</p>
+
+
+
+
+   <form class="card">
+     
+        <h6 class="steps">STEP 1 OF 3</h6>
+        <h3>Request details</h3>
+       <br>
+      <div class="field">
+        <label for="requestTitle"><b>Request title</b></label>
+        <input type="text" 
+         id="requestTitle" 
+         name="requestTitle" 
+         placeholder="Example: Damaged laptop screen" 
+         required>
+        <p class="hint">
+            Use a short summary that another person can understand.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="description"><b>Description</b></label>
+        <textarea
+            id="description"
+            name="description"
+            rows="6"
+            cols="50"
+            maxlength="2000"
+            placeholder="Explain what happened, when it started, and how work is affected."
+            required></textarea>
+        <p class="hint">0 / 2000</p>
+      </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="category"><b>Category</b></label>
+        <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="1">Category 1</option>
+            <option value="2">Category 2</option>
+        </select>
+      </div>
+      
+      <div class="field">
+        <label for="assetTag"><b>Asset tag</b></label>
+        <input type="text" 
+               id="assetTag" 
+               name="assetTag" 
+               placeholder="Example: LAP-1188">
+        <p class="hint">
+            Required when the category is Hardware.
+        </p>
+      </div>
+    </div>
+
+      <div class="field">
+        <label><b>Business impact</b></label> 
+        <div class="options">
+           <input type="radio" id="individual" name="BusinessImpact" value="individual" required>
+           <label for="individual">Individual affected</label>
+
+           <input type="radio" id="team" name="BusinessImpact" value="team">
+           <label for="team">Team affected</label>
+
+           <input type="radio" id="work" name="BusinessImpact" value="work">
+           <label for="work">Work stopped</label>
+        </div>
+      </div>
+
+      <div class="field">
+         <label><b>Urgency</b></label>
+         <div class="options">
+
+           <input type="radio" id="routine" name="Urgency" value="routine" required>
+           <label for="routine">Routine</label>
+
+           <input type="radio" id="soon" name="Urgency" value="soon">
+           <label for="soon">Needed soon</label>
+
+           <input type="radio" id="immediate" name="Urgency" value="immediate">
+           <label for="immediate">Immediate</label>
+         </div>
+      </div>
+
+      <div class="field">
+          <label><b>Suggested priority</b></label>
+          <p class="priority">LOW</p>
+      </div>
+
+      <div class="field">
+          <label for="targetDate"><b>Target date</b></label>
+          <input type="date" id="targetDate" name="targetDate">
+      </div>  
+
+      <div class="field">
+          <button type="button" class="btn secondary">Save draft</button>
+          <button type="reset" class="btn tertiary">Reset</button>
+          <button type="submit" class="btn primary">Submit request</button>
+      </div>
+
+          <h6>TRAINING RECORDS</h6>
+          <h3>Recent requests</h3> 
+            <a href="allRequests.html">View all requests</a>
+
+        <div class="field">
+          <table border="1" cellpadding="15">
+
+             <thead>
+              <tr>
+               <th>REQUEST</th>
+               <th>CATEGORY</th>
+               <th>PRIORITY</th>
+               <th>STATUS</th>
+               <th>TARGET DATE</th>
+              </tr>
+             </thead>
+
+             <tbody>
+
+              <tr>
+               <td><strong>SR-1039</strong>
+                   <br> 
+                   VPN access for new project
+               </td>
+
+               <td>Access and permissions</td>
+               <td>NORMAL</td>
+               <td>APPROVED</td>
+               <td>06 Oct 2026</td>
+              </tr>
+
+              <tr>
+               <td><strong>SR-1036</strong>
+                   <br> 
+                   Design software installation
+               </td>
+
+               <td>Software</td>
+               <td>LOW</td>
+               <td>IN PROGRESS</td>
+               <td>08 Oct 2026</td>
+              </tr>
+
+             </tbody>
+          </table>
+        </div>
+
+    </form>
+   </div>
+ </main>
+    
+</body>
+</html>
