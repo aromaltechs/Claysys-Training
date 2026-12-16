@@ -99,7 +99,7 @@
 <div class="form-layout">
 
   <!-- REQUEST FORM -->
-   <form class="card">
+   <form class="card" novalidate>
 
       <h6 class="steps">STEP 1 OF 3</h6>
       <h3>Request details</h3>
@@ -117,6 +117,8 @@
          name="requestTitle" 
          placeholder="Example: Damaged laptop screen" 
          required>
+
+         <p class="error-message" id="titleError"></p>
 
         <p class="hint">
             Use a short summary that another person can understand.
@@ -138,6 +140,8 @@
             maxlength="2000"
             placeholder="Explain what happened, when it started, and how work is affected."
             required></textarea>
+
+        <p class="error-message" id="descriptionError"></p>
 
         <p class="hint">
           <span id="descriptionCount">0</span> / 2000
@@ -161,8 +165,12 @@
             <option value="3">Hardware</option>
             <option value="4">Workplace services</option>
         </select>
+
+        <p class="error-message" id="categoryError"></p>
+
       </div>
-      
+
+    <!-- Asset tag -->
       <div class="field">
 
         <label for="assetTag"><b>Asset tag</b></label>
@@ -177,6 +185,23 @@
       </div>
 
     </div>
+
+    <div class="hardware-section" id="hardwareSection" hidden>
+
+        <h3>Hardware information</h3>
+        <p>Confirm the device location so the support team can plan collection or repair.</p>
+
+        <div class="field">
+          <label for="deviceLocation">Device location</label>
+
+          <select id="deviceLocation" name="deviceLocation">
+            <option value="Bengaluru Office">Bengaluru Office</option>
+            <option value="Chennai Office">Chennai Office</option>
+            <option value="Kochi Office">Kochi Office</option>
+          </select>
+        </div>
+
+     </div>
 
 
      <!-- Business impact & Urgency -->

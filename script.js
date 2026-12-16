@@ -7,6 +7,11 @@ const categoryInput = document.getElementById("category");
 const assetInput = document.getElementById("assetTag");
 const targetDateInput = document.getElementById("targetDate");
 const priorityInput = document.getElementById("priorityInput");
+const hardwareSection = document.getElementById("hardwareSection");
+
+const titleError = document.getElementById("titleError");
+const descriptionError = document.getElementById("descriptionError");
+const categoryError = document.getElementById("categoryError");
 
 const form = document.querySelector(".form-layout form");
 
@@ -211,9 +216,66 @@ function updatePriorityAndDate() {
 }
 
 
-function updateAssetRequirement() {
-    assetInput.required = categoryInput.value === "3";
+
+
+// TOGGLE HARDWARE SECTION
+
+function toggleHardwareSection() {
+
+    if (categoryInput.value === "3") {
+        hardwareSection.hidden = false;
+    }
+    else {
+        hardwareSection.hidden = true;
+    }
+
 }
+
+
+
+// ERROR MESSAGE VALIDATION
+
+function validateForm() {
+
+    let isValid = true;
+
+    // REQUEST TITLE
+    if (titleInput.value.trim() === "") {
+        titleError.textContent = "Request title is required.";
+        isValid = false;
+    }
+    else {
+        titleError.textContent = "";
+    }
+
+    // DESCRIPTION
+    if (descriptionInput.value.trim() === "") {
+        descriptionError.textContent = "Description is required.";
+        isValid = false;
+    }
+    else {
+        descriptionError.textContent = "";
+    }
+
+    // CATEGORY
+    if (categoryInput.value === "") {
+        categoryError.textContent = "Please select a category.";
+        isValid = false;
+    }
+    else {
+        categoryError.textContent = "";
+    }
+
+    return isValid;
+}
+
+
+
+
+
+
+
+
 
 
 // LISTEN FOR FORM CHANGES
@@ -223,10 +285,12 @@ titleInput.addEventListener("input", updatePreview);
 descriptionInput.addEventListener("input", updatePreview);
 
 categoryInput.addEventListener("change", function() {
+
     updatePreview();
-    updateAssetRequirement();
+    toggleHardwareSection();
 });
 
+// LISTEN FOR ASSET TAG CHANGES
 assetInput.addEventListener("input", updatePreview);
 
 targetDateInput.addEventListener("change", function () {
@@ -244,7 +308,6 @@ targetDateInput.addEventListener("change", function () {
 
 });
 
-
 // LISTEN FOR RADIO BUTTON CHANGES
 
 document.querySelectorAll(
@@ -256,19 +319,40 @@ document.querySelectorAll(
 });
 
 
-// LISTEN FOR FORM RESET
+// LISTEN FOR FORM RESET(Timeout)
 form.addEventListener("reset", function() {
 
     setTimeout(function() {
         updatePreview();
-        updateAssetRequirement();
+        toggleHardwareSection();
         updatePriorityAndDate();
+
+        // FOR CLEARING VALIDATION-ERROR MESSAGES
+        titleError.textContent = "";
+        descriptionError.textContent = "";
+        categoryError.textContent = "";
     }, 0);
 
 });
 
 
+// LISTEN FOR ERROR MESSAGE VALIDATION ON SUBMIT
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    validateForm();
+
+});
+
+
+
+
+
+
+
+
 // INITIAL PREVIEW
 
 updatePreview();
-updateAssetRequirement();
+toggleHardwareSection();

@@ -487,6 +487,40 @@ td {
 
 
 
+/* HARDWARE SECTION */
+
+.hardware-section {
+    background-color: #E5F4F0;
+    border: 1px solid #C8E3DC;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 22px;
+}
+
+.hardware-section h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.hardware-section p {
+    font-size: 13px;
+    color: #687A76;
+    margin: 0 0 15px;
+}
+
+
+
+/* ERROR MESSAGES */
+
+.error-message {
+    color: #D93025;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+
+
 
 
 /* RESPONSIVE LAYOUT */
