@@ -15,6 +15,9 @@ const categoryError = document.getElementById("categoryError");
 
 const form = document.querySelector(".form-layout form");
 
+const tableBody = document.getElementById("recentRequestsBody");
+let requestNumber = 1040;
+
 
 // LIVE PREVIEW ELEMENTS
 
@@ -51,8 +54,6 @@ function updatePreview() {
     previewDescription.textContent =
         descriptionInput.value.trim() || "The description will appear here as safe text.";
 
-    // DESCRIPTION CHARACTER COUNT    
-    descriptionCount.textContent = descriptionInput.value.length;
 }
 
 
@@ -147,6 +148,7 @@ function updatePriorityColour(priority) {
 
 function updatePriorityAndDate() {
 
+    // Get selected impact and urgency values based on checked radio buttons
     const impact = document.querySelector(
         'input[name="impact"]:checked'
     );
@@ -161,7 +163,7 @@ function updatePriorityAndDate() {
     if (!impact || !urgency) {
 
         previewPriority.textContent = "Not calculated";
-        priorityInput.textContent = "LOW";
+        priorityInput.textContent = "Not calculated";
 
         previewDate.textContent = "Not calculated";
         targetDateInput.value = "";
@@ -202,7 +204,7 @@ function updatePriorityAndDate() {
     targetDateInput.value = formattedDate;
 
 
-    // Display readable date in preview
+    // Display readable date in Live Preview section
 
     previewDate.textContent = targetDate.toLocaleDateString(
         "en-GB",
@@ -272,27 +274,92 @@ function validateForm() {
 
 
 
+// ADD NEW REQUEST TO RECENT REQUESTS TABLE
+
+function addRecentRequest() {
+
+    // Create a new table row
+    const newRow = document.createElement("tr");
+
+    // Generate request ID
+    const requestID = "SR-" + requestNumber++;
+
+    // Get form details
+    const title = titleInput.value.trim();
+
+    const category = categoryInput.options[
+        categoryInput.selectedIndex
+    ].text;
+
+    const priority = priorityInput.textContent;
+
+    const targetDate = new Date(
+        targetDateInput.value + "T00:00:00"
+    ).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+
+    // Create table cells
+    const requestCell = document.createElement("td");
+    const categoryCell = document.createElement("td");
+    const priorityCell = document.createElement("td");
+    const statusCell = document.createElement("td");
+    const dateCell = document.createElement("td");
+
+    // Add request ID and title
+    const requestStrong = document.createElement("strong");
+    requestStrong.textContent = requestID;
+
+    requestCell.appendChild(requestStrong);
+    requestCell.appendChild(document.createElement("br"));
+    requestCell.appendChild(document.createTextNode(title));
+
+    // Add remaining details
+    categoryCell.textContent = category;
+    priorityCell.textContent = priority;
+    statusCell.textContent = "SUBMITTED";
+    dateCell.textContent = targetDate;
+
+    // Add cells to the row
+    newRow.append(
+        requestCell,
+        categoryCell,
+        priorityCell,
+        statusCell,
+        dateCell
+    );
+
+    // Insert the new row at the top
+    tableBody.prepend(newRow);
+
+}
 
 
 
 
 
 
-// LISTEN FOR FORM CHANGES
 
+
+// EVENT LISTENERS
+
+//Listen for input changes in the form fields
 titleInput.addEventListener("input", updatePreview);
-
 descriptionInput.addEventListener("input", updatePreview);
 
+//Listen for category changes
 categoryInput.addEventListener("change", function() {
 
     updatePreview();
     toggleHardwareSection();
 });
 
-// LISTEN FOR ASSET TAG CHANGES
+//Listen for asset tag input changes
 assetInput.addEventListener("input", updatePreview);
 
+//Listen for manual target date changes
 targetDateInput.addEventListener("change", function () {
 
     previewDate.textContent = targetDateInput.value
@@ -308,8 +375,7 @@ targetDateInput.addEventListener("change", function () {
 
 });
 
-// LISTEN FOR RADIO BUTTON CHANGES
-
+// Listen for radio button changes
 document.querySelectorAll(
     'input[name="impact"], input[name="urgency"]'
 ).forEach(function (radio) {
@@ -317,6 +383,8 @@ document.querySelectorAll(
     radio.addEventListener("change", updatePriorityAndDate);
 
 });
+
+
 
 
 // LISTEN FOR FORM RESET(Timeout)
@@ -336,18 +404,22 @@ form.addEventListener("reset", function() {
 });
 
 
+
 // LISTEN FOR ERROR MESSAGE VALIDATION ON SUBMIT
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    validateForm();
+    const isValid = validateForm();
 
+    if (!isValid) {              
+        return;                   // Stop submission if form is invalid.
+    }
+
+    addRecentRequest();          // Add the new requests to the recent requests table
+
+    alert("Request submitted successfully!");
 });
-
-
-
-
 
 
 
