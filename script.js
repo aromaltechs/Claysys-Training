@@ -297,6 +297,13 @@ function addRecentRequest() {
     // Create a new table row
     const newRow = document.createElement("tr");
 
+    // Remove empty message if it exists
+    const emptyMessage = tableBody.querySelector('td[colspan="5"]');
+
+    if (emptyMessage) {
+    emptyMessage.parentElement.remove();
+    }
+
     // Generate request ID
     const requestID = "SR-" + requestNumber++;
 
