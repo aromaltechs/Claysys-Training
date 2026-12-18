@@ -415,8 +415,10 @@ textarea {
 
 .summary-item {
     display: flex;
-    flex-direction: column;
-    gap: 7px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     padding: 13px 0;
     border-bottom: 1px solid #E1E8EC;
 }
@@ -518,6 +520,18 @@ td {
     margin-top: 5px;
     margin-bottom: 0;
 }
+
+
+
+/* EMPTY MESSAGE */
+#recentRequestsBody tr td[colspan="5"] {
+    text-align: center;
+    padding: 25px;
+    color: #71838C;
+}
+
+
+
 
 
 

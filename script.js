@@ -273,6 +273,22 @@ function validateForm() {
 
 
 
+// DISPLAY MESSAGE WHEN THERE ARE NO REQUESTS
+
+function showEmptyMessage() {
+    const tableBody = document.getElementById("recentRequestsBody");
+
+    const emptyRow = document.createElement("tr");
+    const emptyCell = document.createElement("td");
+
+    emptyCell.colSpan = 5;
+    emptyCell.textContent = "No requests found.";
+
+    emptyRow.appendChild(emptyCell);
+    tableBody.appendChild(emptyRow);
+}
+
+
 
 // ADD NEW REQUEST TO RECENT REQUESTS TABLE
 
@@ -428,3 +444,4 @@ form.addEventListener("submit", function(event) {
 
 updatePreview();
 toggleHardwareSection();
+showEmptyMessage();
