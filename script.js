@@ -16,7 +16,6 @@ const categoryError = document.getElementById("categoryError");
 const form = document.querySelector(".form-layout form");
 
 const tableBody = document.getElementById("recentRequestsBody");
-let requestNumber = 1040;
 
 
 // LIVE PREVIEW ELEMENTS
@@ -276,7 +275,7 @@ function validateForm() {
 // DISPLAY MESSAGE WHEN THERE ARE NO REQUESTS
 
 function showEmptyMessage() {
-    const tableBody = document.getElementById("recentRequestsBody");
+    tableBody.innerHTML = "";
 
     const emptyRow = document.createElement("tr");
     const emptyCell = document.createElement("td");
@@ -290,73 +289,108 @@ function showEmptyMessage() {
 
 
 
-// ADD NEW REQUEST TO RECENT REQUESTS TABLE
+// DISPLAY REQUESTS RETRIEVED FROM DATABASE
 
-function addRecentRequest() {
+function displayRecentRequests(requests) {
 
-    // Create a new table row
-    const newRow = document.createElement("tr");
+    tableBody.innerHTML = "";
 
-    // Remove empty message if it exists
-    const emptyMessage = tableBody.querySelector('td[colspan="5"]');
-
-    if (emptyMessage) {
-    emptyMessage.parentElement.remove();
+    if (requests.length === 0) {
+        showEmptyMessage();
+        return;
     }
 
-    // Generate request ID
-    const requestID = "SR-" + requestNumber++;
+    requests.forEach(function(request) {
 
-    // Get form details
-    const title = titleInput.value.trim();
+        const newRow = document.createElement("tr");
 
-    const category = categoryInput.options[
-        categoryInput.selectedIndex
-    ].text;
+        const requestCell = document.createElement("td");
+        const categoryCell = document.createElement("td");
+        const priorityCell = document.createElement("td");
+        const statusCell = document.createElement("td");
+        const dateCell = document.createElement("td");
 
-    const priority = priorityInput.textContent;
+        // Generate display ID using the database ID
+        const requestStrong = document.createElement("strong");
+        requestStrong.textContent = "SR-" + request.requestId;
 
-    const targetDate = new Date(
-        targetDateInput.value + "T00:00:00"
-    ).toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
+        requestCell.appendChild(requestStrong);
+        requestCell.appendChild(document.createElement("br"));
+        requestCell.appendChild(
+            document.createTextNode(request.requestTitle)
+        );
+
+        categoryCell.textContent = request.categoryName;
+        priorityCell.textContent = request.priority;
+        statusCell.textContent = request.status;
+
+        // Calculate target date from creation date and priority
+        const targetDate = new Date(request.createdUtc);
+
+        const days =
+            request.priority === "LOW" ? 5 :
+            request.priority === "NORMAL" ? 3 : 1;
+
+        targetDate.setDate(targetDate.getDate() + days);
+
+        dateCell.textContent = targetDate.toLocaleDateString(
+            "en-GB",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+        // Add cells to the row
+        newRow.append(
+            requestCell,
+            categoryCell,
+            priorityCell,
+            statusCell,
+            dateCell
+        );
+
+        // Insert the new row at the top
+        tableBody.appendChild(newRow);
     });
+}
 
-    // Create table cells
-    const requestCell = document.createElement("td");
-    const categoryCell = document.createElement("td");
-    const priorityCell = document.createElement("td");
-    const statusCell = document.createElement("td");
-    const dateCell = document.createElement("td");
 
-    // Add request ID and title
-    const requestStrong = document.createElement("strong");
-    requestStrong.textContent = requestID;
+// GET REQUESTS FROM API
 
-    requestCell.appendChild(requestStrong);
-    requestCell.appendChild(document.createElement("br"));
-    requestCell.appendChild(document.createTextNode(title));
+async function loadRecentRequests() {
 
-    // Add remaining details
-    categoryCell.textContent = category;
-    priorityCell.textContent = priority;
-    statusCell.textContent = "SUBMITTED";
-    dateCell.textContent = targetDate;
+    try {
 
-    // Add cells to the row
-    newRow.append(
-        requestCell,
-        categoryCell,
-        priorityCell,
-        statusCell,
-        dateCell
-    );
+        const response = await fetch(
+            "http://localhost:5031/api/service-requests"
+        );
 
-    // Insert the new row at the top
-    tableBody.prepend(newRow);
+        if (!response.ok) {
+            throw new Error("Could not retrieve requests.");
+        }
 
+        const requests = await response.json();
+
+        displayRecentRequests(requests);
+
+    }
+    catch (error) {
+
+        console.error("Error loading requests:", error);
+
+        tableBody.innerHTML = "";
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.textContent = "Unable to load requests. Check API connection.";
+
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+    }
 }
 
 
@@ -428,27 +462,91 @@ form.addEventListener("reset", function() {
 
 
 
-// LISTEN FOR ERROR MESSAGE VALIDATION ON SUBMIT
-form.addEventListener("submit", function(event) {
+// SUBMIT REQUEST TO DATABASE THROUGH API
+
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     const isValid = validateForm();
 
-    if (!isValid) {              
-        return;                   // Stop submission if form is invalid.
+    if (!isValid) {
+        return;
     }
 
-    addRecentRequest();          // Add the new requests to the recent requests table
+    const impact = document.querySelector(
+        'input[name="impact"]:checked'
+    );
 
-    alert("Request submitted successfully!");
+    const urgency = document.querySelector(
+        'input[name="urgency"]:checked'
+    );
+
+    if (!impact || !urgency) {
+        alert("Please select business impact and urgency.");
+        return;
+    }
+
+    const requestData = {
+
+        requestTitle: titleInput.value.trim(),
+
+        requestDescription: descriptionInput.value.trim(),
+
+        categoryId: Number(categoryInput.value),
+
+        assetTag: assetInput.value.trim() || null,
+
+        impact: impact.value,
+
+        urgency: urgency.value
+
+    };
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5031/api/service-requests",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(requestData)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Request submission failed.");
+        }
+
+        alert("Request submitted successfully! Request ID: SR-" + result.requestId);
+
+        // Retrieve updated requests from database
+        await loadRecentRequests();
+
+        // Reset form
+        form.reset();
+
+    }
+    catch (error) {
+
+        console.error("Submission error:", error);
+
+        alert(error.message || "Unable to submit request. Check API connection.");
+    }
+
 });
 
 
 
 
-// INITIAL PREVIEW
 
+// INITIAL PREVIEW
 updatePreview();
 toggleHardwareSection();
-showEmptyMessage();
+loadRecentRequests();
